@@ -9,18 +9,16 @@ public sealed class DatabaseInitializer(DbContext context)
         using var connection = context.CreateConnection();
         connection.Open();
 
-        // EXEMPLO: adapte o SQL às tabelas do enunciado.
-        /*
         connection.Execute(@"
-            CREATE TABLE IF NOT EXISTS Produto (
+            CREATE TABLE IF NOT EXISTS Instrumento (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                Codigo TEXT NOT NULL,
+                Categoria TEXT NOT NULL,
                 Nome TEXT NOT NULL,
-                Preco REAL NOT NULL,
-                Estoque INTEGER NOT NULL
+                AnoFabircacao INTEGER NOT NULL,
+                Valor REAL INTEGER NULL,
+                Disponivel BOOL NOT NULL
             );
         ");
-        */
-
-        // TODO: escreva aqui os comandos CREATE TABLE da atividade.
     }
 }
